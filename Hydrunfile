@@ -32,6 +32,9 @@ if [ "$1" = "c" ]; then
     sed -i -e 's/\/\/#define\s*CONSOLE_FRAMEBUFFER/#define\tCONSOLE_FRAMEBUFFER/g' config/console.h
     sed -i -e 's/\/\/#define\s*LOG_LEVEL/#define LOG_LEVEL/g' config/console.h
     sed -i -e 's/\/\/#define\s*PNPLIST_CMD/#define PNPLIST_CMD/g' config/general.h
+    # NVRAM guard (fork-only): keeps a network-booted OS from changing the PC's firmware settings
+    sed -i -e 's/\/\/#define\s*NVGUARD_CMD/#define NVGUARD_CMD/g' config/general.h
+    grep -q '^#define NVGUARD_CMD' config/general.h || { echo "NVGUARD_CMD not found in config/general.h"; exit 1; }
 
     # Add the embedded script
     cp ../../config/init.ipxe .
