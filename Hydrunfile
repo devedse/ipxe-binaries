@@ -35,6 +35,9 @@ if [ "$1" = "c" ]; then
     # NVRAM guard (fork-only): keeps a network-booted OS from changing the PC's firmware settings
     sed -i -e 's/\/\/#define\s*NVGUARD_CMD/#define NVGUARD_CMD/g' config/general.h
     grep -q '^#define NVGUARD_CMD' config/general.h || { echo "NVGUARD_CMD not found in config/general.h"; exit 1; }
+    # Internal disk cut-off (fork-only): a script can hide the PC's own disks from the OS it boots
+    sed -i -e 's/\/\/#define\s*DISKCUT_CMD/#define DISKCUT_CMD/g' config/general.h
+    grep -q '^#define DISKCUT_CMD' config/general.h || { echo "DISKCUT_CMD not found in config/general.h"; exit 1; }
 
     # Add the embedded script
     cp ../../config/init.ipxe .
